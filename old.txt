@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI</title>
+    <script src="./sc.js"></script>
+    <link rel="stylesheet" href="bmical.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+</head>
+<body>
+      <div  style="min-height: 100vh;"class="d-flex align-items-center justify-content-center flex-column">
+        <h1 class="text-success">BMI Calculatitor</h1>
+        <div class="d-flex align-items-center justify-content-center mt-5">
+            <label >Weight(KG)</label>
+            <input id="weight" type="text" class="form-control ms-2" placeholder="Enter The Weight"><br>
+        </div>
+        <div class="d-flex align-items-center justify-content-center mt-3">
+            <label >Height(M)</label>            
+            <input id="height" type="text" class="form-control ms-2" placeholder="Enter The height">
+        </div>
+        <button onclick="check()" class="btn btn-primary ms-3 mt-4">Check</button>
+        <div  class="text-center fw-bold" id="BMI">
+            <span id="out"></span>
+        </div>
+      </div>
+</body>
+
+</html>
+
+
+
+js created by me 
+
+
+// const wighit=document.getElementById('weight').value
+// const highit=document.getElementById('height').value
+
+const check=()=>{
+    const wighit=parseFloat(document.getElementById('Weight').value)
+    const highit=parseFloat(document.getElementById('Height').value)
+    console.log(wighit);
+    console.log(highit);
+    
+    
+        const bmi =document.getElementById('out')
+        if (wighit && highit) {
+            // const cm=highit/100
+           const bm = Math.floor(wighit / (highit * highit));
+            bmi.style.border="2px solid black"
+            bmi.style.padding="5px"
+            bmi.style.fontWeight="bold"
+           console.log(bm);
+           let category="Under Wighit"
+            if(bm<18.4){
+                //  bmi.style.backgroundColor="yellow"
+                bmi.innerHTML=` BMI:${bm} category:${category}`
+            }
+            else if(bm>=18.4 && bm<=25){
+                      bmi.style.backgroundColor="green"
+                     category="Normel"
+                bmi.innerHTML=` BMI:${bm}  category:${category}`
+            }
+            else if(bm>25 && bm<=30){
+                      bmi.style.backgroundColor="orange"
+                     category="Over Wighit"
+                bmi.innerHTML=` BMI:${bm}  category:${category}`
+            }
+            else{
+                bmi.style.backgroundColor="red"
+                 category="Obese"
+                bmi.innerHTML=` BMI:${bm} category:${category}`
+            }
+        } 
+        else {
+            alert(' please enter the values')
+        }
+
+}
+
+
+js function desinged by gpt
+const check = () => {
+  const weight = parseFloat(document.getElementById('Weight').value);
+  const height = parseFloat(document.getElementById('Height').value) / 100; // cm → m
+  const out = document.getElementById('out');
+
+  if (weight && height) {
+    const bmi = (weight / (height * height)).toFixed(1);
+    let alertHTML = "";
+
+    if (bmi < 18.5) {
+      alertHTML = `
+        <div class="alert alert-warning d-flex align-items-center p-2 small" role="alert">
+          <svg class="bi flex-shrink-0 me-2" width="16" height="16" role="img"><use xlink:href="#exclamation-triangle-fill"/></svg>
+          <div> BMI: ${bmi} → Underweight </div>
+        </div>`;
+    } else if (bmi >= 18.5 && bmi <= 24.9) {
+      alertHTML = `
+        <div class="alert alert-success d-flex align-items-center p-2 small" role="alert">
+          <svg class="bi flex-shrink-0 me-2" width="16" height="16" role="img"><use xlink:href="#check-circle-fill"/></svg>
+          <div> BMI: ${bmi} → Normal </div>
+        </div>`;
+    } else {
+      alertHTML = `
+        <div class="alert alert-danger d-flex align-items-center p-2 small" role="alert">
+          <svg class="bi flex-shrink-0 me-2" width="16" height="16" role="img"><use xlink:href="#exclamation-triangle-fill"/></svg>
+          <div> BMI: ${bmi} → Overweight </div>
+        </div>`;
+    }
+
+    out.innerHTML = alertHTML;
+  } else {
+    out.innerHTML = `
+      <div class="alert alert-primary d-flex align-items-center p-2 small" role="alert">
+        <svg class="bi flex-shrink-0 me-2" width="16" height="16" role="img"><use xlink:href="#info-fill"/></svg>
+        <div> Please enter valid values! </div>
+      </div>`;
+  }
+};
